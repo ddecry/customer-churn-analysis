@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo de Churn de Clientes SaaS</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: Arial, sans-serif; color: #172033; background: #f6f8fb; }
+    header { background: #0f172a; color: white; padding: 32px clamp(20px, 6vw, 72px); }
+    main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); }
+    h2 { margin-top: 34px; color: #0f172a; }
+    .subtitle { margin: 0; color: #cbd5e1; max-width: 820px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card { background: white; border: 1px solid #d8dee9; border-radius: 8px; padding: 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, .05); }
+    .metric { font-size: 28px; font-weight: 700; color: #0f766e; margin-top: 6px; }
+    .label { color: #64748b; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+    table { width: 100%; border-collapse: collapse; background: white; border: 1px solid #d8dee9; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #eef2f7; color: #334155; }
+    tr:last-child td { border-bottom: 0; }
+    .chart { background: white; border: 1px solid #d8dee9; border-radius: 8px; padding: 8px; overflow-x: auto; }
+    .note { background: #ecfeff; border-left: 4px solid #0891b2; padding: 14px 16px; border-radius: 6px; }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Modelo de Churn de Clientes SaaS</h1>
+    <p class="subtitle">Projeto de portfólio para vagas de estágio em Ciência de Dados e Análise de Dados, com foco em problema de negócio, métricas, execução técnica e comunicação executiva.</p>
+  </header>
+  <main>
+<section class="grid">
+  <div class="card"><div class="label">Clientes analisados</div><div class="metric">2,200</div></div>
+  <div class="card"><div class="label">Taxa de churn</div><div class="metric">30.8%</div></div>
+  <div class="card"><div class="label">Precision</div><div class="metric">50.8%</div></div>
+  <div class="card"><div class="label">Recall</div><div class="metric">85.8%</div></div>
+</section>
+<h2>Risco médio por plano</h2>
+<div class="chart">
+<svg viewBox="0 0 760 330" role="img" aria-label="Score médio de churn por plano">
+  <style>text { font-family: Arial, sans-serif; }</style>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="24" y="26" font-size="18" font-weight="700" fill="#0f172a">Score médio de churn por plano</text>
+  <line x1="70" y1="275" x2="720" y2="275" stroke="#cbd5e1"/>
+  <line x1="70" y1="45" x2="70" y2="275" stroke="#cbd5e1"/>
+  <rect x="104.7" y="45.0" width="147.3" height="230.0" rx="4" fill="#7c3aed"><title>Basic: 86.1</title></rect><text x="178.3" y="299" text-anchor="middle" font-size="11" fill="#475569">Basic</text><rect x="321.3" y="66.1" width="147.3" height="208.9" rx="4" fill="#7c3aed"><title>Pro: 78.2</title></rect><text x="395.0" y="299" text-anchor="middle" font-size="11" fill="#475569">Pro</text><rect x="538.0" y="81.0" width="147.3" height="194.0" rx="4" fill="#7c3aed"><title>Business: 72.6</title></rect><text x="611.7" y="299" text-anchor="middle" font-size="11" fill="#475569">Business</text>
+</svg>
+</div>
+<h2>Matriz de confusão</h2>
+<table><tr><th></th><th>Previsto: fica</th><th>Previsto: churn</th></tr><tr><th>Real: fica</th><td>959</td><td>563</td></tr><tr><th>Real: churn</th><td>96</td><td>582</td></tr></table>
+<h2>Clientes com maior risco</h2>
+<table><tr><th>ID</th><th>Plano</th><th>Score</th><th>NPS</th><th>Logins 30d</th><th>Tickets 90d</th></tr>
+<tr><td>3</td><td>Basic</td><td>100</td><td>4</td><td>19</td><td>8</td></tr><tr><td>7</td><td>Basic</td><td>100</td><td>5</td><td>9</td><td>3</td></tr><tr><td>9</td><td>Business</td><td>100</td><td>3</td><td>18</td><td>3</td></tr><tr><td>15</td><td>Pro</td><td>100</td><td>4</td><td>13</td><td>4</td></tr><tr><td>16</td><td>Basic</td><td>100</td><td>2</td><td>13</td><td>3</td></tr><tr><td>17</td><td>Basic</td><td>100</td><td>8</td><td>22</td><td>4</td></tr><tr><td>18</td><td>Business</td><td>100</td><td>1</td><td>11</td><td>1</td></tr><tr><td>20</td><td>Business</td><td>100</td><td>2</td><td>16</td><td>4</td></tr><tr><td>24</td><td>Basic</td><td>100</td><td>3</td><td>24</td><td>2</td></tr><tr><td>28</td><td>Pro</td><td>100</td><td>7</td><td>7</td><td>6</td></tr>
+</table>
+<h2>Recomendação</h2>
+<div class="note">Priorizar clientes com baixo engajamento, NPS reduzido e histórico de atraso. O score não substitui um modelo de produção, mas demonstra raciocínio analítico, avaliação por métricas e ação de retenção.</div>
+</main>
+</body>
+</html>
